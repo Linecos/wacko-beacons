@@ -1,16 +1,33 @@
 package net.scoobis.mixin.client;
 
-import net.minecraft.block.entity.BeaconBlockEntity;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.registry.entry.RegistryEntry;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-
 import java.util.List;
+
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.block.entity.BeaconBlockEntity;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BeaconBlockEntity.class)
 public class BeaconBlockEntityMixin {
     @Shadow
-    public static final List<List<RegistryEntry<StatusEffect>>> EFFECTS_BY_LEVEL = List.of(List.of(StatusEffects.SPEED, StatusEffects.HASTE), List.of(StatusEffects.REGENERATION, StatusEffects.RESISTANCE), List.of(StatusEffects.JUMP_BOOST, StatusEffects.STRENGTH), List.of());
+    @Final
+    @Mutable
+    public static List<List<Holder<MobEffect>>> BEACON_EFFECTS;
+
+    @Inject(method = "<clinit>", at = @At("TAIL"))
+    private static void wackoBeacons$addRegenerationToPrimary(CallbackInfo ci) {
+        BEACON_EFFECTS = List.of(
+            List.of(MobEffects.SPEED, MobEffects.HASTE),
+            List.of(MobEffects.REGENERATION, MobEffects.RESISTANCE),
+            List.of(MobEffects.JUMP_BOOST, MobEffects.STRENGTH),
+            List.of()
+        );
+    }
 }

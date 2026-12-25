@@ -1,21 +1,20 @@
 package net.scoobis.mixin.client;
 
-import net.minecraft.client.gui.widget.ClickableWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import net.minecraft.client.gui.screen.ingame.BeaconScreen;
 
-@Mixin(targets = "net.minecraft.client.gui.screen.ingame.BeaconScreen$EffectButtonWidget")
-abstract class BeaconScreenButtonMixin extends ClickableWidget {
-	public BeaconScreenButtonMixin(int x, int y, int width, int height, Text message) {
-		super(x, y, width, height, message);
-	}
+@Mixin(targets = "net.minecraft.client.gui.screens.inventory.BeaconScreen$BeaconPowerButton")
+abstract class BeaconScreenButtonMixin extends AbstractWidget {
+    protected BeaconScreenButtonMixin(int x, int y, int width, int height, Component message) {
+        super(x, y, width, height, message);
+    }
 
-	@Inject(at = @At("TAIL"), method = "tick")
-	private void tick(int level, CallbackInfo ci) {
-		this.active = true;
-	}
+    @Inject(method = "updateStatus", at = @At("TAIL"))
+    private void wackoBeacons$unlockButton(int level, CallbackInfo ci) {
+        this.active = true;
+    }
 }
