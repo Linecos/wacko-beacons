@@ -25,7 +25,7 @@ public class BeaconBlockEntityMixin {
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void wackoBeacons$installEffects(CallbackInfo ci) {
-        BEACON_EFFECTS = new BeaconHack.EffectList(BEACON_EFFECTS, List.of(
+        BEACON_EFFECTS = new BeaconHack.EffectList(List.of(
             List.of(MobEffects.SPEED, MobEffects.HASTE),
             List.of(MobEffects.REGENERATION, MobEffects.RESISTANCE),
             List.of(MobEffects.JUMP_BOOST, MobEffects.STRENGTH),
@@ -35,8 +35,6 @@ public class BeaconBlockEntityMixin {
 
     @Inject(method = "validateEffects", at = @At("HEAD"), cancellable = true)
     private static void wackoBeacons$validateEffects(Holder<MobEffect> primary, Holder<MobEffect> secondary, int levels, CallbackInfoReturnable<Boolean> cir) {
-        if (BeaconHack.isSingleplayer()) {
-            cir.setReturnValue(BeaconHack.validate(primary, secondary, levels));
-        }
+        cir.setReturnValue(BeaconHack.validate(primary, secondary, levels));
     }
 }

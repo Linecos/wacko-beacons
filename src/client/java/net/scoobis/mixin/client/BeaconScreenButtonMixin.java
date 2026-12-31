@@ -2,7 +2,6 @@ package net.scoobis.mixin.client;
 
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
-import net.scoobis.wacko.BeaconHack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,8 +21,6 @@ abstract class BeaconScreenButtonMixin extends AbstractWidget {
 
     @Inject(method = "updateStatus", at = @At("TAIL"))
     private void wackoBeacons$unlockButton(int level, CallbackInfo ci) {
-        if (BeaconHack.isSingleplayer()) {
-            this.active = this.isPrimary ? level >= 1 : level >= 4;
-        }
+        this.active = this.isPrimary ? level >= 1 : level >= 4;
     }
 }

@@ -3,18 +3,12 @@ package net.scoobis.wacko;
 import java.util.AbstractList;
 import java.util.List;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 
 public final class BeaconHack {
     private BeaconHack() {
-    }
-
-    public static boolean isSingleplayer() {
-        Minecraft minecraft = Minecraft.getInstance();
-        return minecraft != null && minecraft.hasSingleplayerServer();
     }
 
     public static boolean validate(Holder<MobEffect> primary, Holder<MobEffect> secondary, int levels) {
@@ -40,22 +34,20 @@ public final class BeaconHack {
     }
 
     public static final class EffectList extends AbstractList<List<Holder<MobEffect>>> {
-        private final List<List<Holder<MobEffect>>> vanilla;
         private final List<List<Holder<MobEffect>>> hacked;
 
-        public EffectList(List<List<Holder<MobEffect>>> vanilla, List<List<Holder<MobEffect>>> hacked) {
-            this.vanilla = vanilla;
+        public EffectList(List<List<Holder<MobEffect>>> hacked) {
             this.hacked = hacked;
         }
 
         @Override
         public List<Holder<MobEffect>> get(int index) {
-            return (isSingleplayer() ? hacked : vanilla).get(index);
+            return hacked.get(index);
         }
 
         @Override
         public int size() {
-            return vanilla.size();
+            return hacked.size();
         }
     }
 }
