@@ -15,8 +15,12 @@
 	"icon": "assets/wacko-beacons/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": [],
-		"client": []
+		"main": [
+			"net.scoobis.wacko.WackoBeacons"
+		],
+		"client": [
+			"net.scoobis.wacko.WackoBeaconsClient"
+		]
 	},
 	"mixins": [
 		"wacko-beacons.mixins.json",

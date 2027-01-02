@@ -2,6 +2,7 @@ package net.scoobis.wacko;
 
 import java.util.AbstractList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -34,20 +35,28 @@ public final class BeaconHack {
     }
 
     public static final class EffectList extends AbstractList<List<Holder<MobEffect>>> {
+        private final List<List<Holder<MobEffect>>> vanilla;
         private final List<List<Holder<MobEffect>>> hacked;
+        private final BooleanSupplier hackedEnabled;
 
-        public EffectList(List<List<Holder<MobEffect>>> hacked) {
+        public EffectList(
+            List<List<Holder<MobEffect>>> vanilla,
+            List<List<Holder<MobEffect>>> hacked,
+            BooleanSupplier hackedEnabled
+        ) {
+            this.vanilla = vanilla;
             this.hacked = hacked;
+            this.hackedEnabled = hackedEnabled;
         }
 
         @Override
         public List<Holder<MobEffect>> get(int index) {
-            return hacked.get(index);
+            return (hackedEnabled.getAsBoolean() ? hacked : vanilla).get(index);
         }
 
         @Override
         public int size() {
-            return hacked.size();
+            return vanilla.size();
         }
     }
 }

@@ -21,3 +21,12 @@ All I had to do was add regeneration to the list of primary spells on the client
 Turns out despite checking for a valid effect, it still doesn't check if the effect is obtainable with the beacon level. So, you can get Strength I with 9 blocks of diamonds instead of the usual 50, quite the money save.
 
 Now all I did was enable all the buttons on the client even if it's not the right level, not really that hard!
+
+## 26.4.x multiplayer
+
+Vanilla 26.4+ servers reject any beacon combination whose primary effect requires beacon level 4, so the old client-only trick no longer works on unmodified servers. The same jar now supports both sides:
+
+- **Server**: install the jar on a Fabric server. Its server-side mixin accepts the unlocked beacon combinations, including Regeneration II.
+- **Client**: install the same jar. On join, the server sends a `wacko-beacons:server_hello` handshake; when detected, the client unlocks the extra effects and buttons and allows the packets.
+- **Unmodded server**: the client detects the missing handshake and falls back to the vanilla effect list, button states and validation, dropping invalid packets instead of getting kicked.
+- **Singleplayer/LAN**: the integrated server already runs the server-side mixin; no handshake is needed.

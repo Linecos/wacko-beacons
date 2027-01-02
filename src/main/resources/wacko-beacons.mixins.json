@@ -2,7 +2,9 @@
 	"required": true,
 	"package": "net.scoobis.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"mixins": [],
+	"mixins": [
+		"ServerBeaconBlockEntityMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	}
